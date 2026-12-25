@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Kripta.Pkcs11</RootNamespace>
+    <PackageId>Kripta.Pkcs11</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Kripta</Authors>
+    <Description>Lean PKCS#11 3.2 library with post-quantum ready functions. Inspired by Pkcs11Interop; not a fork and not affiliated with that project.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>pkcs11;pqc;ml-dsa;ml-kem;softhsm</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/MFaruk-sys/pkcs11-pqc</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/MFaruk-sys/pkcs11-pqc.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

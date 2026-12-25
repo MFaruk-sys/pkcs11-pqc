@@ -1,0 +1,13 @@
+bin/
+obj/
+secrets/
+!secrets.example/
+!secrets.example/**
+*.user
+.vs/
+TestResults/
+artifacts/
+*.nupkg
+console/node_modules/
+console/dist/
+console/.tanstack/

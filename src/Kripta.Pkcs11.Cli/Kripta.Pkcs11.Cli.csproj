@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Kripta.Pkcs11.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>kripta-pkcs11</ToolCommandName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Kripta.Pkcs11\Kripta.Pkcs11.csproj" />
+  </ItemGroup>
+</Project>

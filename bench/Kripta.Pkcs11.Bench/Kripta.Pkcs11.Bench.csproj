@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.2" />
+    <ProjectReference Include="..\..\src\Kripta.Pkcs11\Kripta.Pkcs11.csproj" />
+  </ItemGroup>
+</Project>

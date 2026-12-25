@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.git/
+secrets/
+TestResults/
+artifacts/
+*.nupkg
+console/node_modules/
+console/dist/
+console/.tanstack/

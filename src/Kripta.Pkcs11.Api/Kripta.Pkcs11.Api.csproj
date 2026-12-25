@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Kripta.Pkcs11.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
+    <ProjectReference Include="..\Kripta.Pkcs11\Kripta.Pkcs11.csproj" />
+  </ItemGroup>
+</Project>

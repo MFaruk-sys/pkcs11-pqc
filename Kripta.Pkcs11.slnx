@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Kripta.Pkcs11/Kripta.Pkcs11.csproj" />
+  <Project Path="src/Kripta.Pkcs11.Api/Kripta.Pkcs11.Api.csproj" />
+  <Project Path="src/Kripta.Pkcs11.Cli/Kripta.Pkcs11.Cli.csproj" />
+  <Project Path="tests/Kripta.Pkcs11.Tests/Kripta.Pkcs11.Tests.csproj" />
+  <Project Path="bench/Kripta.Pkcs11.Bench/Kripta.Pkcs11.Bench.csproj" />
+</Solution>

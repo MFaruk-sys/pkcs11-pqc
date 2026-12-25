@@ -1,0 +1,60 @@
+services:
+  payshield:
+    build:
+      context: https://github.com/MFaruk-sys/PayShieldSim.git
+      dockerfile: docker/Dockerfile
+    environment:
+      PayShield__ListenAddress: 0.0.0.0
+      PayShield__Port: 1500
+      PayShield__HeaderLength: 4
+      PayShield__DashboardEnabled: "false"
+    expose:
+      - "1500"
+    healthcheck:
+      test: ["CMD", "dotnet", "PayShieldSim.dll", "--healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      payshield:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PKCS11_LIB: /usr/local/lib/softhsm/libsofthsm2.so
+      PKCS11_TOKEN_LABEL: kripta
+      PKCS11_USER_PIN_FILE: /run/secrets/user_pin
+      PKCS11_SO_PIN_FILE: /run/secrets/so_pin
+      API_KEY_FILE: /run/secrets/api_key
+      PAYSHIELD_HOST: payshield
+      PAYSHIELD_PORT: 1500
+      AUDIT_PATH: /var/lib/kripta/audit.jsonl
+    volumes:
+      - tokens:/var/lib/softhsm/tokens
+      - audit:/var/lib/kripta
+      - ./secrets:/run/secrets
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  tokens:
+  audit:
